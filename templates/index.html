@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h2>Advanced Technical Quiz</h2>
+
+    <input type="text" id="username" placeholder="Enter Your Name">
+
+    <div id="quiz">
+
+        <p>1. Which principle is not part of OOP?</p>
+        <input type="radio" name="q1" value="0"> Inheritance<br>
+        <input type="radio" name="q1" value="0"> Polymorphism<br>
+        <input type="radio" name="q1" value="1"> Compilation<br>
+        <input type="radio" name="q1" value="0"> Encapsulation<br>
+
+        <p>2. Which collection does not allow duplicates in Java?</p>
+        <input type="radio" name="q2" value="1"> Set<br>
+        <input type="radio" name="q2" value="0"> List<br>
+        <input type="radio" name="q2" value="0"> ArrayList<br>
+        <input type="radio" name="q2" value="0"> Vector<br>
+
+        <p>3. Time complexity of binary search?</p>
+        <input type="radio" name="q3" value="0"> O(n)<br>
+        <input type="radio" name="q3" value="1"> O(log n)<br>
+        <input type="radio" name="q3" value="0"> O(n²)<br>
+        <input type="radio" name="q3" value="0"> O(1)<br>
+
+        <p>4. Which SQL clause is used to filter records?</p>
+        <input type="radio" name="q4" value="0"> ORDER BY<br>
+        <input type="radio" name="q4" value="1"> WHERE<br>
+        <input type="radio" name="q4" value="0"> GROUP BY<br>
+        <input type="radio" name="q4" value="0"> SELECT<br>
+
+        <p>5. JVM stands for?</p>
+        <input type="radio" name="q5" value="1"> Java Virtual Machine<br>
+        <input type="radio" name="q5" value="0"> Java Variable Method<br>
+        <input type="radio" name="q5" value="0"> Joint Virtual Memory<br>
+        <input type="radio" name="q5" value="0"> Java Verified Mode<br>
+
+        <p>6. Which keyword prevents inheritance?</p>
+        <input type="radio" name="q6" value="1"> final<br>
+        <input type="radio" name="q6" value="0"> static<br>
+        <input type="radio" name="q6" value="0"> private<br>
+        <input type="radio" name="q6" value="0"> protected<br>
+
+        <p>7. Which HTTP method is idempotent?</p>
+        <input type="radio" name="q7" value="1"> GET<br>
+        <input type="radio" name="q7" value="0"> POST<br>
+        <input type="radio" name="q7" value="0"> CONNECT<br>
+        <input type="radio" name="q7" value="0"> PATCH<br>
+
+        <p>8. Which data structure uses FIFO?</p>
+        <input type="radio" name="q8" value="1"> Queue<br>
+        <input type="radio" name="q8" value="0"> Stack<br>
+        <input type="radio" name="q8" value="0"> Tree<br>
+        <input type="radio" name="q8" value="0"> Graph<br>
+
+        <p>9. Normalization is used in?</p>
+        <input type="radio" name="q9" value="1"> Database Design<br>
+        <input type="radio" name="q9" value="0"> Networking<br>
+        <input type="radio" name="q9" value="0"> Operating System<br>
+        <input type="radio" name="q9" value="0"> Compiler Design<br>
+
+        <p>10. Which sorting has best average performance?</p>
+        <input type="radio" name="q10" value="1"> Quick Sort<br>
+        <input type="radio" name="q10" value="0"> Bubble Sort<br>
+        <input type="radio" name="q10" value="0"> Selection Sort<br>
+        <input type="radio" name="q10" value="0"> Insertion Sort<br>
+
+        <p>11. REST stands for?</p>
+        <input type="radio" name="q11" value="1"> Representational State Transfer<br>
+        <input type="radio" name="q11" value="0"> Remote Execution Service Tool<br>
+        <input type="radio" name="q11" value="0"> Rapid Execution Standard Technology<br>
+        <input type="radio" name="q11" value="0"> Runtime Environment Secure Transfer<br>
+
+        <p>12. Deadlock occurs in?</p>
+        <input type="radio" name="q12" value="1"> Operating System<br>
+        <input type="radio" name="q12" value="0"> HTML<br>
+        <input type="radio" name="q12" value="0"> CSS<br>
+        <input type="radio" name="q12" value="0"> JavaScript<br>
+
+        <p>13. Which protocol is secure?</p>
+        <input type="radio" name="q13" value="1"> HTTPS<br>
+        <input type="radio" name="q13" value="0"> HTTP<br>
+        <input type="radio" name="q13" value="0"> FTP<br>
+        <input type="radio" name="q13" value="0"> Telnet<br>
+
+        <p>14. Which keyword is used for exception handling?</p>
+        <input type="radio" name="q14" value="1"> try<br>
+        <input type="radio" name="q14" value="0"> throwsOnly<br>
+        <input type="radio" name="q14" value="0"> catchAll<br>
+        <input type="radio" name="q14" value="0"> error<br>
+
+        <p>15. Which layer is responsible for routing?</p>
+        <input type="radio" name="q15" value="1"> Network Layer<br>
+        <input type="radio" name="q15" value="0"> Transport Layer<br>
+        <input type="radio" name="q15" value="0"> Application Layer<br>
+        <input type="radio" name="q15" value="0"> Presentation Layer<br>
+
+    </div>
+
+    <button onclick="calculateScore()">Submit</button>
+
+    <h3 id="result"></h3>
+    <button id="certificateBtn" onclick="generatePDF()" style="display:none;">
+        Download Certificate
+    </button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

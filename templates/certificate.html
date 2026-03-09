@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Certificate</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #4e73df, #1cc88a);
+            font-family: 'Georgia', serif;
+        }
+
+        .certificate-container {
+            width: 80%;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border: 15px solid #f6c23e;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-size: 50px;
+            color: #4e73df;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-top: 30px;
+        }
+
+        .name {
+            font-size: 40px;
+            font-weight: bold;
+            color: #e74a3b;
+            margin: 20px 0;
+        }
+
+        .details {
+            font-size: 22px;
+            margin-top: 20px;
+        }
+
+        .grade {
+            font-size: 26px;
+            font-weight: bold;
+            color: #1cc88a;
+            margin-top: 15px;
+        }
+
+        .footer {
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 50px;
+        }
+
+        .signature {
+            text-align: center;
+        }
+
+        .signature-line {
+            border-top: 2px solid black;
+            width: 200px;
+            margin: 10px auto;
+        }
+
+        .date {
+            margin-top: 40px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="certificate-container">
+    <h1>Certificate of Achievement</h1>
+
+    <h2>This is to certify that</h2>
+
+    <div class="name">{{ name }}</div>
+
+    <div class="details">
+        has successfully completed the Online Quiz
+    </div>
+
+    <div class="details">
+        Score: <b>{{ score }} / {{ total }}</b>
+    </div>
+
+    <div class="grade">
+        Grade: {{ grade }}
+    </div>
+    {% if grade == "Distinction" %}
+<div class="badge">
+    🏆 DISTINCTION ACHIEVED 🏆
+</div>
+{% endif %}
+
+    <div class="date">
+        Date: {{ date }}
+    </div>
+    </div>
+</div>
+
+</body>
+</html>

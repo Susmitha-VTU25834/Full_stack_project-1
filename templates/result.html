@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #4B79A1, #283E51);
+            color: white;
+            padding: 50px 20px;
+        }
+        .container {
+            background: white;
+            color: black;
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        h2 { margin-bottom: 20px; color: #1F3A93; }
+        h3 { margin: 10px 0; }
+        .pass { color: green; font-weight: bold; }
+        .fail { color: red; font-weight: bold; }
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            background: #1F3A93;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: background 0.3s ease;
+        }
+        button:hover { background: #16306f; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+        th { background: #1F3A93; color: white; }
+        td.correct { background-color: #d4edda; }
+        td.incorrect { background-color: #f8d7da; }
+        td.easy { background-color: #e7f3fe; }
+        td.medium { background-color: #fff3cd; }
+        td.hard { background-color: #f8d7da; }
+        td.center { text-align: center; }
+        a { text-decoration: none; }
+        /* Social Share Buttons */
+        .social-share {
+            margin-top: 30px;
+        }
+        .social-share button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .social-share i {
+            margin-right: 8px;
+        }
+    </style>
+    <!-- Font Awesome for LinkedIn & GitHub icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Quiz Result</h2>
+
+    <h3>Score: {{ score }} / {{ total }}</h3>
+    <h3>Percentage: {{ percentage }}%</h3>
+
+    {% if result == "PASS" %}
+        <h3 class="pass">Result: PASS 🎉</h3>
+        <a href="{{ url_for('certificate') }}"><button>Download Certificate</button></a>
+    {% else %}
+        <h3 class="fail">Result: FAIL ❌</h3>
+        <p>Minimum 50% required for certificate</p>
+    {% endif %}
+
+    <a href="{{ url_for('quiz') }}"><button>Take Quiz Again</button></a>
+
+    <!-- Social Share -->
+    <div class="social-share">
+        <h3>Share Your Result!</h3>
+
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.url_root }}&summary=I scored {{ percentage }}% on the Online Quiz! Try it yourself."
+           target="_blank">
+            <button style="background:#0077B5; color:white;">
+                <i class="fab fa-linkedin"></i> Share on LinkedIn
+            </button>
+        </a>
+
+        <!-- GitHub -->
+        <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank">
+            <button style="background:#333; color:white;">
+                <i class="fab fa-github"></i> View on GitHub
+            </button>
+        </a>
+    </div>
+
+    <!-- Detailed Answers Table -->
+    <h3 style="margin-top:30px;">Your Answers & Explanations</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Question</th>
+                <th>Difficulty</th>
+                <th>Your Answer</th>
+                <th>Correct Answer</th>
+                <th>Explanation</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for q in details %}
+            <tr>
+                <td class="center">{{ loop.index }}</td>
+                <td>{{ q.question }}</td>
+                <td class="{{ q.difficulty|lower }} center">{{ q.difficulty or "-" }}</td>
+                <td class="{{ 'correct' if q.selected is not none and q.options[q.selected]|string == q.correct_answer else 'incorrect' }}">
+                    {% if q.selected is not none %}
+                        {{ q.options[q.selected] }}
+                    {% else %}
+                        Not Answered
+                    {% endif %}
+                </td>
+                <td>{{ q.correct_answer }}</td>
+                <td>{{ q.explanation or "-" }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Quiz</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #4B79A1, #283E51);
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            max-width: 900px;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .timer {
+            font-weight: bold;
+            color: red;
+        }
+
+        .question-card {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .difficulty {
+            font-size: 0.9em;
+            font-weight: bold;
+            color: #1F3A93;
+            margin-left: 10px;
+        }
+
+        .submit-btn {
+            margin-top: 30px;
+            background-color: #1F3A93;
+            color: white;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            background-color: #16306f;
+        }
+
+        .dark-mode {
+            background-color: #121212 !important;
+            color: white !important;
+        }
+
+        .dark-mode .question-card {
+            background-color: #1f1f1f !important;
+            color: white !important;
+        }
+
+        .toggle-btn {
+            cursor: pointer;
+            font-weight: bold;
+            color: #1F3A93;
+            margin-top: 10px;
+        }
+
+        .hint-btn {
+            margin-top: 5px;
+            font-size: 0.9em;
+            color: #0d6efd;
+            cursor: pointer;
+        }
+
+        .hint-text {
+            display: none;
+            margin-top: 5px;
+            font-style: italic;
+            color: #0d6efd;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container" id="quizContainer">
+
+    <!-- Header & Timer -->
+    <div class="quiz-header">
+        <h2>Online Quiz</h2>
+        <div class="timer">Time Left: <span id="timer">190</span> seconds</div>
+    </div>
+
+    <div class="toggle-btn" onclick="toggleDarkMode()">🌙 Dark Mode</div>
+
+    <form method="POST" action="{{ url_for('quiz') }}">
+
+        <!-- Username -->
+        <div class="mb-3">
+            <label class="form-label"><strong>Name:</strong></label>
+            <input type="text" class="form-control" value="{{ session['username'] }}" readonly>
+        </div>
+
+        <!-- Quiz Type & Difficulty Selection -->
+        {% if not questions %}
+        <div class="mb-4">
+            <label class="form-label"><strong>Select Quiz Type:</strong></label>
+            <select class="form-select" name="quiz_type" required>
+                <option value="">-- Select --</option>
+                <option value="technical">Technical</option>
+                <option value="aptitude">Aptitude</option>
+            </select>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label"><strong>Select Difficulty:</strong></label>
+            <select class="form-select" name="difficulty" required>
+                <option value="">-- Select --</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn submit-btn w-100">Start Quiz</button>
+        {% endif %}
+
+        <!-- Quiz Questions -->
+        {% if questions %}
+            {% for q in questions %}
+            {% set question_index = loop.index0 %}
+            <div class="question-card">
+                <h5>
+                    {{ loop.index }}. {{ q.q }}
+                    {% if q.difficulty %}
+                        <span class="difficulty">{{ q.difficulty }}</span>
+                    {% endif %}
+                </h5>
+
+                {% for i in range(q.options|length) %}
+                <div class="form-check">
+                    <input class="form-check-input"
+                           type="radio"
+                           name="q{{ question_index }}"
+                           value="{{ i }}" required>
+                    <label class="form-check-label">
+                        {{ q.options[i] }}
+                    </label>
+                </div>
+                {% endfor %}
+
+                <!-- Hint Button -->
+                {% if q.hint %}
+                <div class="hint-btn" onclick="toggleHint({{ question_index }})">💡 Show Hint</div>
+                <div class="hint-text" id="hint-{{ question_index }}">Hint: {{ q.hint }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit"
+                    formaction="{{ url_for('submit') }}"
+                    class="btn submit-btn w-100 mt-4">
+                Submit Quiz
+            </button>
+        {% endif %}
+
+    </form>
+</div>
+
+<!-- Timer, Dark Mode & Hint Script -->
+<script>
+    // Timer
+    let timeLeft = 190;
+    const timerEl = document.getElementById('timer');
+
+    const countdown = setInterval(() => {
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            alert("Time is up! Submitting quiz...");
+            document.querySelector("form").submit();
+        } else {
+            timerEl.textContent = timeLeft;
+        }
+        timeLeft--;
+    }, 1000);
+
+    // Dark Mode
+    function toggleDarkMode() {
+        document.getElementById('quizContainer').classList.toggle('dark-mode');
+    }
+
+    // Hint Toggle
+    function toggleHint(index) {
+        const hint = document.getElementById('hint-' + index);
+        hint.style.display = (hint.style.display === 'none') ? 'block' : 'none';
+    }
+</script>
+
+</body>
+</html>
